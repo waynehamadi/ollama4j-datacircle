@@ -59,6 +59,7 @@ import io.github.ollama4j.models.chat.OllamaChatResult;
 
 Ollama ollama = new Ollama("http://localhost:11434");
 ollama.setRequestTimeoutSeconds(120);
+ollama.setMaxChatToolCallRetries(6);
 DatacircleTools datacircle = new DatacircleTools();
 ollama.registerTools(datacircle.tools());
 
@@ -77,7 +78,7 @@ OllamaChatResult result = ollama.chat(request,
         chunk -> System.out.print(chunk.getMessage().getResponse()));
 ```
 
-By default, ollama4j runs 3 rounds of tool calls at most. `ollama.setMaxChatToolCallRetries(6)` gives the model more rounds.
+By default, ollama4j runs 3 rounds of tool calls at most. A model may call one tool per round. Call `setMaxChatToolCallRetries(6)` to allow 6 rounds.
 
 ## Add your own tools
 
@@ -90,6 +91,7 @@ import java.util.Map;
 
 Ollama client = new Ollama("http://localhost:11434");
 client.setRequestTimeoutSeconds(120);
+client.setMaxChatToolCallRetries(6);
 
 Tools.Tool getTime = Tools.Tool.builder()
         .toolSpec(Tools.ToolSpec.builder()
